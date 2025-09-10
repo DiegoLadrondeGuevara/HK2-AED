@@ -1,8 +1,10 @@
 file(REMOVE_RECURSE
-  "CMakeFiles/HK2.dir/main.cpp.o"
-  "CMakeFiles/HK2.dir/main.cpp.o.d"
-  "HK2"
+  "CMakeFiles/HK2.dir/main.cpp.obj"
+  "CMakeFiles/HK2.dir/main.cpp.obj.d"
+  "HK2.exe"
+  "HK2.exe.manifest"
   "HK2.pdb"
+  "libHK2.dll.a"
 )
 
 # Per-language clean rules from dependency scanning.

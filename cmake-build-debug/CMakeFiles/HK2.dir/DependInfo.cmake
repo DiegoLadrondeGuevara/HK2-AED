@@ -8,7 +8,7 @@ set(CMAKE_DEPENDS_LANGUAGES
 
 # The set of dependency files which are needed:
 set(CMAKE_DEPENDS_DEPENDENCY_FILES
-  "/Users/daniel/Documents/Algoritmos_y Estructura_CURSO/S3_doubly_linked_lists/HK2-AED/main.cpp" "CMakeFiles/HK2.dir/main.cpp.o" "gcc" "CMakeFiles/HK2.dir/main.cpp.o.d"
+  "C:/Users/PC/Documents/CLION/AED/hk2/main.cpp" "CMakeFiles/HK2.dir/main.cpp.obj" "gcc" "CMakeFiles/HK2.dir/main.cpp.obj.d"
   )
 
 # Targets to which this target links which contain Fortran sources.

@@ -144,6 +144,33 @@ void DoublyLinkedList<T>::clear() {
     }
 }
 
+template<typename T>
+void DoublyLinkedList<T>::reverser() {
+    //Si la lista está vacía o tiene solo un nodo
+    if (head == nullptr || head->next == nullptr) {
+        return;
+    }
+
+    Node<T>* current = head;
+    Node<T>* temp = nullptr;
+
+    //Recorre la lista y cambia los punteros prev y next
+    while (current != nullptr) {
+        //Intercambiar los punteros
+        temp = current->prev;
+        current->prev = current->next;
+        current->next = temp;
+
+        current = current->prev;
+    }
+
+    // Al final, el último nodo se convierte en el nuevo head
+    if (temp != nullptr) {
+        head = temp->prev;
+    }
+}
+
+
 int main(){
 
     return 0;

@@ -6,7 +6,7 @@
 			[
 				{
 					"build" : ".",
-					"jsonFile" : "directory-.-Debug-f5ebdc15457944623624.json",
+					"jsonFile" : "directory-.-Debug-d0094a50bb2071803777.json",
 					"minimumCMakeVersion" : 
 					{
 						"string" : "3.29"
@@ -39,7 +39,7 @@
 				{
 					"directoryIndex" : 0,
 					"id" : "HK2::@6890427a1f51a3e7e1df",
-					"jsonFile" : "target-HK2-Debug-1d4716284e538a735019.json",
+					"jsonFile" : "target-HK2-Debug-38062b37785ba1c78822.json",
 					"name" : "HK2",
 					"projectIndex" : 0
 				}
@@ -49,8 +49,8 @@
 	"kind" : "codemodel",
 	"paths" : 
 	{
-		"build" : "/Users/daniel/Documents/Algoritmos_y Estructura_CURSO/S3_doubly_linked_lists/HK2-AED/cmake-build-debug",
-		"source" : "/Users/daniel/Documents/Algoritmos_y Estructura_CURSO/S3_doubly_linked_lists/HK2-AED"
+		"build" : "C:/Users/PC/Documents/CLION/AED/hk2/cmake-build-debug",
+		"source" : "C:/Users/PC/Documents/CLION/AED/hk2"
 	},
 	"version" : 
 	{
