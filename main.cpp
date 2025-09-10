@@ -1,4 +1,7 @@
 #include <iostream>
+#include <stdexcept>
+using namespace std;
+
 template<typename T>
 struct Node {
     T data;
@@ -13,7 +16,7 @@ class DoublyLinkedList {
     Node<T>* head;
     Node<T>* tail;
 public:
-    DoublyLinkedList(Node<T>* head, Node<T>* tail): head(nullptr), tail(nullptr){}
+    DoublyLinkedList(): head(nullptr), tail(nullptr){}
     ~DoublyLinkedList() {}
 
     // Funciones principales
@@ -31,6 +34,68 @@ public:
     void clear();
     void reverser();
 };
+
+template<typename T>
+T DoublyLinkedList<T>::front() const {
+    if (empty()) {
+        throw runtime_error("Lista vacia: no se puede obtener el primer elemento.");
+    }
+    return head->data;
+}
+
+template<typename T>
+T DoublyLinkedList<T>::back() const {
+    if (empty()) {
+        throw runtime_error("Lista vacía, no hay elemento final");
+    }
+    return tail->data;
+}
+
+template<typename T>
+void DoublyLinkedList<T>::push_front(T val) {
+    auto* node = new Node<T>(val);
+    if (empty()) {
+        head = node;
+        tail = node;
+        return;
+    }
+    node->next = head;
+    head->prev = node;
+    head = node;
+}
+
+template<typename T>
+void DoublyLinkedList<T>::push_back(T val) {
+    auto* node = new Node<T>(val);
+    if (empty()) {
+        head = node;
+        tail = node;
+        return;
+    }
+    node->prev = tail;
+    tail->next = node;
+    tail = node;
+}
+
+template<typename T>
+T DoublyLinkedList<T>:: operator[] (int i) {
+    if (empty()) {
+        throw out_of_range("Lista vacía");
+    }
+    if (i<0) {
+        throw out_of_range("El indice no puede ser negativo");
+    }
+    Node<T>* curr = head;
+    int pos = 0;
+    while (pos != i && curr->next !=nullptr) {
+        curr = curr->next;
+        pos++;
+    }
+    if (curr==nullptr) {
+        throw out_of_range("Índice fuera de rango");
+    }
+    return curr->data;
+}
 
 template<typename T>
 bool DoublyLinkedList<T>::empty() const {
@@ -80,5 +145,6 @@ void DoublyLinkedList<T>::clear() {
 }
 
 int main(){
+
     return 0;
 }
