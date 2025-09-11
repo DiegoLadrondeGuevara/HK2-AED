@@ -26,7 +26,7 @@ public:
     void push_back(T val);
     T pop_front();
     T pop_back();
-    void insert(T val, int i);
+    void insert(T, int i);
     void remove(int i);
     T operator [](int i);
     bool empty() const;
@@ -38,7 +38,7 @@ public:
 template<typename T>
 T DoublyLinkedList<T>::front() const {
     if (empty()) {
-        throw runtime_error("Lista vacía: no se puede obtener el primer elemento.");
+        throw runtime_error("Lista vacia: no se puede obtener el primer elemento.");
     }
     return head->data;
 }
@@ -46,7 +46,7 @@ T DoublyLinkedList<T>::front() const {
 template<typename T>
 T DoublyLinkedList<T>::back() const {
     if (empty()) {
-        throw runtime_error("Lista vacía: no se puede obtener el último elemento.");
+        throw runtime_error("Lista vacía, no hay elemento final");
     }
     return tail->data;
 }
@@ -55,7 +55,8 @@ template<typename T>
 void DoublyLinkedList<T>::push_front(T val) {
     auto* node = new Node<T>(val);
     if (empty()) {
-        head = tail = node;
+        head = node;
+        tail = node;
         return;
     }
     node->next = head;
@@ -67,7 +68,8 @@ template<typename T>
 void DoublyLinkedList<T>::push_back(T val) {
     auto* node = new Node<T>(val);
     if (empty()) {
-        head = tail = node;
+        head = node;
+        tail = node;
         return;
     }
     node->prev = tail;
@@ -76,110 +78,38 @@ void DoublyLinkedList<T>::push_back(T val) {
 }
 
 template<typename T>
-T DoublyLinkedList<T>::pop_front() {
-    if (empty()) throw runtime_error("pop_front: Lista vacía");
-
-    Node<T>* node = head;
-    T out = node->data;
-
-    if (head == tail) {
-        head = tail = nullptr;
-    } else {
-        head = head->next;
-        head->prev = nullptr;
-        node->next = nullptr;
+T DoublyLinkedList<T>:: operator[] (int i) {
+    if (empty()) {
+        throw out_of_range("Lista vacía");
     }
-    delete node;
-    return out;
-}
-
-template<typename T>
-T DoublyLinkedList<T>::pop_back() {
-    if (empty()) throw runtime_error("pop_back: Lista vacía");
-
-    Node<T>* node = tail;
-    T out = node->data;
-
-    if (head == tail) {
-        head = tail = nullptr;
-    } else {
-        tail = tail->prev;
-        tail->next = nullptr;
-        node->prev = nullptr;
+    if (i<0) {
+        throw out_of_range("El indice no puede ser negativo");
     }
-    delete node;
-    return out;
-}
-
-template<typename T>
-void DoublyLinkedList<T>::insert(T val, int i) {
-    if (i < 0) throw out_of_range("Insert: Índice negativo");
-    int n = size();
-    if (i > n) throw out_of_range("Insert: Índice fuera de rango");
-
-    if (i == 0) { push_front(val); return; }
-    if (i == n) { push_back(val);  return; }
-
-    Node<T>* curr = head;
-    for (int pos = 0; pos < i; ++pos) curr = curr->next;
-
-    Node<T>* node = new Node<T>(val);
-    Node<T>* L = curr->prev;
-
-    node->next = curr;
-    node->prev = L;
-    L->next = node;
-    curr->prev = node;
-}
-
-template<typename T>
-void DoublyLinkedList<T>::remove(int i) {
-    if (i < 0) throw out_of_range("Remove: Índice negativo");
-    if (empty()) throw out_of_range("Remove: Lista vacía");
-
-    int n = size();
-    if (i >= n) throw out_of_range("Remove: Índice fuera de rango");
-
-    if (i == 0) { (void)pop_front(); return; }
-    if (i == n - 1) { (void)pop_back(); return; }
-
-    Node<T>* curr = head;
-    for (int pos = 0; pos < i; ++pos) curr = curr->next;
-
-    Node<T>* L = curr->prev;
-    Node<T>* R = curr->next;
-
-    L->next = R;
-    R->prev = L;
-
-    curr->next = curr->prev = nullptr;
-    delete curr;
-}
-
-template<typename T>
-T DoublyLinkedList<T>::operator[](int i) {
-    if (empty()) throw out_of_range("Lista vacía");
-    if (i < 0) throw out_of_range("Índice negativo");
-
     Node<T>* curr = head;
     int pos = 0;
-    while (pos != i && curr != nullptr) {
+    while (pos != i && curr->next !=nullptr) {
         curr = curr->next;
         pos++;
     }
-    if (curr == nullptr) throw out_of_range("Índice fuera de rango");
-
+    if (curr==nullptr) {
+        throw out_of_range("Índice fuera de rango");
+    }
     return curr->data;
 }
 
 template<typename T>
 bool DoublyLinkedList<T>::empty() const {
-    return (head == nullptr && tail == nullptr);
+    if (head == nullptr && tail == nullptr) {
+        return true;
+    }
+    return false;
 }
 
 template<typename T>
-int DoublyLinkedList<T>::size() const {
-    if (empty()) return 0;
+int DoublyLinkedList<T> :: size() const {
+    if (empty()) {
+        return 0; // la lista está vacia
+    }
     int c = 0;
     auto temp = head;
     while (temp != nullptr) {
@@ -191,6 +121,7 @@ int DoublyLinkedList<T>::size() const {
 
 template<typename T>
 void DoublyLinkedList<T>::clear() {
+    //Elimina todos los elementos de la lista
     while (head != nullptr) {
         auto temp = head;
         head = head->next;
@@ -205,25 +136,123 @@ void DoublyLinkedList<T>::clear() {
 
 template<typename T>
 void DoublyLinkedList<T>::reverser() {
-    if (empty() || head->next == nullptr) {
+    //Si la lista está vacia o tiene solo un nodo
+    if (empty()|| head->next == nullptr) {
         return;
     }
 
     Node<T>* actual = head;
     Node<T>* temp = nullptr;
 
+    //Recorre la lista y cambia los punteros prev y next
     while (actual != nullptr) {
+        //Intercambiar los punteros
         temp = actual->prev;
         actual->prev = actual->next;
         actual->next = temp;
+
         actual = actual->prev;
     }
 
+    //Al final el ultimo nodo se convierte en el nuevo head
     if (temp != nullptr) {
         head = temp->prev;
     }
 }
 
-int main() {
+template<typename T>
+T DoublyLinkedList<T>::pop_front() {
+    //!Error si está vacía
+    if (empty()) throw runtime_error("pop_front: Lista vacia");
+
+    Node<T>* node = head;
+    T out = node->data;
+    if (head == tail) {
+        //*Solo un elemento
+        head = tail = nullptr;
+    } else {
+        //*Adelantar head y limpiar enlaces
+        head = head->next;
+        head->prev = nullptr;
+        node->next = nullptr;
+    }
+    delete node;
+    return out;
+}
+
+template<typename T>
+T DoublyLinkedList<T>::pop_back() {
+    //!Error si está vacía
+    if (empty()) throw runtime_error("pop_back: Lista vacia");
+
+    Node<T>* node = tail;
+    T out = node->data;
+
+    if (head == tail) {
+        //*Solo un elemento
+        head = tail = nullptr;
+    } else {
+        //*Retroceder tail y limpiar enlaces
+        tail = tail->prev;
+        tail->next = nullptr;
+        node->prev = nullptr;
+    }
+    delete node;
+    return out;
+}
+
+template<typename T>
+void DoublyLinkedList<T>::insert(T val, int i) {
+    if (i < 0) throw out_of_range("Insert: Indice negativo");
+    int n = size();
+    if (i > n) throw out_of_range("Insert: Indice fuera de rango");
+
+    if (i == 0) { push_front(val); return; }
+    if (i == n) { push_back(val);  return; }
+
+    //*Buscar el nodo en la posición i
+    Node<T>* curr = head;
+    for (int pos = 0; pos < i; ++pos) curr = curr->next;
+
+    //*Insertar antes de curr
+    Node<T>* node = new Node<T>(val);
+    Node<T>* L = curr->prev;
+
+    node->next = curr;
+    node->prev = L;
+    L->next    = node;
+    curr->prev = node;
+}
+
+template<typename T>
+void DoublyLinkedList<T>::remove(int i) {
+    // ? Elimina el nodo en índice i (0-based).
+    if (i < 0) throw out_of_range("remove: Indice negativo");
+    if (empty()) throw out_of_range("remove: Lista vacia");
+
+    int n = size();
+    if (i >= n) throw out_of_range("remove: Indice fuera de rango");
+
+    if (i == 0) { (void)pop_front(); return; }
+    if (i == n - 1) { (void)pop_back(); return; }
+
+    //*Buscar el nodo a eliminar
+    Node<T>* curr = head;
+    for (int pos = 0; pos < i; ++pos) curr = curr->next;
+
+    //*Desenlazar y liberar
+    Node<T>* L = curr->prev;
+    Node<T>* R = curr->next;
+
+    L->next = R;
+    R->prev = L;
+
+    curr->next = curr->prev = nullptr;
+    delete curr;
+}
+
+
+int main(){
+
     return 0;
 }
