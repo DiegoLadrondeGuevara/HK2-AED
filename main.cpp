@@ -143,7 +143,96 @@ void DoublyLinkedList<T>::clear() {
         delete temp;
     }
 }
+template<typename T>
+T DoublyLinkedList<T>::pop_front() {
+    //!Error si está vacía
+    if (empty()) throw runtime_error("pop_front: Lista vacia");
 
+    Node<T>* node = head;
+    T out = node->data;
+    if (head == tail) {
+        //*Solo un elemento             
+        head = tail = nullptr;
+    } else {
+        //*Adelantar head y limpiar enlaces
+        head = head->next;
+        head->prev = nullptr;
+        node->next = nullptr;
+    }
+    delete node;
+    return out;
+}
+
+template<typename T>
+T DoublyLinkedList<T>::pop_back() {
+    //!Error si está vacía
+    if (empty()) throw runtime_error("pop_back: Lista vacia");
+
+    Node<T>* node = tail;
+    T out = node->data;
+
+    if (head == tail) {
+        //*Solo un elemento
+        head = tail = nullptr;
+    } else {
+        //*Retroceder tail y limpiar enlaces
+        tail = tail->prev;
+        tail->next = nullptr;
+        node->prev = nullptr;
+    }
+    delete node;
+    return out;
+}
+
+template<typename T>
+void DoublyLinkedList<T>::insert(T val, int i) {
+    if (i < 0) throw out_of_range("Insert: Indice negativo");
+    int n = size();
+    if (i > n) throw out_of_range("Insert: Indice fuera de rango");
+
+    if (i == 0) { push_front(val); return; }
+    if (i == n) { push_back(val);  return; }
+
+    //*Buscar el nodo en la posición i
+    Node<T>* curr = head;
+    for (int pos = 0; pos < i; ++pos) curr = curr->next;
+
+    //*Insertar antes de curr
+    Node<T>* node = new Node<T>(val);
+    Node<T>* L = curr->prev;
+
+    node->next = curr;
+    node->prev = L;
+    L->next    = node;
+    curr->prev = node;
+}
+
+template<typename T>
+void DoublyLinkedList<T>::remove(int i) {
+    // ? Elimina el nodo en índice i (0-based).
+    if (i < 0) throw out_of_range("remove: Indice negativo");
+    if (empty()) throw out_of_range("remove: Lista vacia");
+
+    int n = size();
+    if (i >= n) throw out_of_range("remove: Indice fuera de rango");
+
+    if (i == 0) { (void)pop_front(); return; }
+    if (i == n - 1) { (void)pop_back(); return; }
+
+    //*Buscar el nodo a eliminar
+    Node<T>* curr = head;
+    for (int pos = 0; pos < i; ++pos) curr = curr->next;
+
+    //*Desenlazar y liberar
+    Node<T>* L = curr->prev;
+    Node<T>* R = curr->next;
+
+    L->next = R;
+    R->prev = L;
+
+    curr->next = curr->prev = nullptr;
+    delete curr;
+}
 int main(){
 
     return 0;
