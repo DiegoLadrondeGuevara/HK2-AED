@@ -108,7 +108,7 @@ bool DoublyLinkedList<T>::empty() const {
 //revisar en casos de prueba
 template<typename T>
 int DoublyLinkedList<T> :: size() const {
-    if (head == nullptr or tail == nullptr) {
+    if (empty()) {
         return 0; // la lista está vacia
     }
     int c = 0;
