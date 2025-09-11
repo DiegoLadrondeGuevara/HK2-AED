@@ -108,14 +108,14 @@ bool DoublyLinkedList<T>::empty() const {
 //revisar en casos de prueba
 template<typename T>
 int DoublyLinkedList<T> :: size() const {
-    if (head == nullptr && tail == nullptr) {
+    if (head == nullptr or tail == nullptr) {
         return 0; // la lista está vacia
     }
     int c = 0;
     auto temp = head;
     while (temp != nullptr) {
-        temp = temp->next;
         c++;
+        temp = temp->next;
     }
     return c;
 }
@@ -146,7 +146,7 @@ void DoublyLinkedList<T>::clear() {
 
 template<typename T>
 void DoublyLinkedList<T>::reverser() {
-    //Si la lista está vacía o tiene solo un nodo
+    //Si la lista está vacia o tiene solo un nodo
     if (head == nullptr || head->next == nullptr) {
         return;
     }
@@ -164,7 +164,7 @@ void DoublyLinkedList<T>::reverser() {
         current = current->prev;
     }
 
-    // Al final, el último nodo se convierte en el nuevo head
+    //Al final el ultimo nodo se convierte en el nuevo head
     if (temp != nullptr) {
         head = temp->prev;
     }
