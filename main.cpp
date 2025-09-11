@@ -105,7 +105,6 @@ bool DoublyLinkedList<T>::empty() const {
     return false;
 }
 
-//revisar en casos de prueba
 template<typename T>
 int DoublyLinkedList<T> :: size() const {
     if (empty()) {
@@ -122,26 +121,16 @@ int DoublyLinkedList<T> :: size() const {
 
 template<typename T>
 void DoublyLinkedList<T>::clear() {
-    //elimina todos los elementos de la lista
-    if (head == nullptr && tail == nullptr) {return;}
-
-    auto temp = head;
-    while (temp != nullptr) {
-        if (temp == head) {
-            //Cuando empiezo borrando la cabeza
-            head = head->next;
-            temp -> next = nullptr;
-            delete temp;
-        }
-        //cabeza = tail
-        if(head == tail) {
-            delete temp;
-        }
-        auto siguiente = head -> next; siguiente->prev = nullptr;
+    //Elimina todos los elementos de la lista
+    while (head != nullptr) {
+        auto temp = head;
         head = head->next;
-        temp -> next = nullptr;
+        if (head != nullptr) {
+            head->prev = nullptr;
+        }
         delete temp;
     }
+    tail = nullptr;
 }
 
 template<typename T>
